@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.sites-runtime/
+__pycache__/
+*.pyc
+supabase/.temp/
+supabase/.branches/
+.vercel
+.env*
+.worktrees/
+
+# Chaves de assinatura e pacotes assinados (não versionar)
+*.pem
+*.crx
+*.key
+
+# Stack local do teste de autorização (scripts/pentest)
+scripts/pentest/supabase/.temp/
+scripts/pentest/supabase/.branches/

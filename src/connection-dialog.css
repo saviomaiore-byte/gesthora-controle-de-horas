@@ -1,0 +1,264 @@
+.grid-dialog {
+  box-sizing: border-box;
+  width: min(580px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 26px 30px 20px;
+  border: 1px solid var(--hc-line-strong);
+  border-radius: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--hc-bg-card);
+}
+
+.hc-dashboard .grid-dialog {
+  width: min(580px, calc(100vw / var(--z) - 28px));
+  max-height: calc(100dvh / var(--z) - 28px);
+  padding: 26px 30px 20px;
+  border-radius: 16px;
+  overflow-x: hidden;
+}
+
+.grid-dialog .grid-window-bar { padding-bottom: 14px; }
+.grid-dialog .grid-close { min-width: 32px; min-height: 32px; cursor: pointer; }
+.grid-dialog .grid-dialog-heading { margin: 24px 0 22px; }
+.grid-dialog .grid-dialog-heading > small {
+  display: block;
+  color: var(--accent);
+  font: 10px var(--mono);
+  letter-spacing: 1.2px;
+}
+.grid-dialog .grid-dialog-heading h2,
+.hc-dashboard .grid-dialog .grid-dialog-heading h2 {
+  margin: 8px 0 7px;
+  text-align: left;
+  font-size: clamp(22px, 4vw, 28px);
+  line-height: 1.2;
+  text-shadow: none;
+}
+.grid-dialog .grid-dialog-intro,
+.hc-dashboard .grid-dialog .grid-dialog-intro {
+  max-width: 48ch;
+  margin: 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.grid-dialog .grid-form,
+.hc-dashboard .grid-dialog .grid-form { gap: 14px; }
+.grid-dialog .grid-form label,
+.hc-dashboard .grid-dialog .grid-form label {
+  gap: 7px;
+  color: var(--muted);
+  font: 11px var(--mono);
+  letter-spacing: .5px;
+}
+.grid-dialog .grid-form input {
+  min-height: 46px;
+  border-radius: 8px;
+  font: 15px var(--body);
+}
+.grid-dialog .grid-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.grid-dialog .grid-form > .grid-primary,
+.hc-dashboard .grid-dialog .grid-form > .grid-primary {
+  min-height: 46px;
+  margin-top: 3px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.grid-dialog .grid-auth-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.grid-dialog .grid-auth-links .grid-text-button,
+.hc-dashboard .grid-dialog .grid-auth-links .grid-text-button {
+  width: auto;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: left;
+}
+
+.grid-dialog .grid-account,
+.hc-dashboard .grid-dialog .grid-account {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--hc-bg-panel);
+  text-align: left;
+}
+.grid-dialog .grid-account-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hc-accent) 15%, transparent);
+  color: var(--accent);
+  font: 700 17px var(--body);
+}
+.grid-dialog .grid-account > div { min-width: 0; flex: 1; }
+.grid-dialog .grid-account small {
+  display: block;
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .7px;
+}
+.grid-dialog .grid-account strong {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  font: 600 15px var(--body);
+}
+.grid-dialog .grid-account p { margin: 5px 0 0; }
+.grid-dialog .grid-account .grid-text-button,
+.hc-dashboard .grid-dialog .grid-account .grid-text-button {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.grid-dialog .grid-pairing,
+.hc-dashboard .grid-dialog .grid-pairing {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--hc-bg-panel) 65%, transparent);
+}
+.grid-dialog .grid-pairing-title,
+.hc-dashboard .grid-dialog .grid-pairing-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 11px;
+}
+.grid-dialog .grid-pairing-title small {
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .8px;
+}
+.grid-dialog .grid-pairing-title h3 {
+  margin: 3px 0 0;
+  color: var(--fg);
+  font: 700 17px var(--body);
+}
+.grid-dialog .grid-agent-status {
+  padding: 5px 9px;
+  border: 1px solid var(--line-bright);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+.grid-dialog .grid-agent-status.is-connected {
+  border-color: color-mix(in srgb, var(--hc-accent) 38%, transparent);
+  background: color-mix(in srgb, var(--hc-accent) 10%, transparent);
+  color: var(--accent);
+}
+.grid-dialog .grid-agent-status.is-revoked { color: var(--hc-warn); }
+.grid-dialog .grid-pairing .grid-pairing-lead,
+.hc-dashboard .grid-dialog .grid-pairing .grid-pairing-lead {
+  margin: 0;
+  color: var(--fg);
+  font: 14px/1.45 var(--body);
+}
+.grid-dialog .grid-pairing .grid-consent,
+.hc-dashboard .grid-dialog .grid-pairing .grid-consent {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line-bright);
+  border-radius: 8px;
+  background: var(--hc-bg-card);
+  color: var(--fg);
+  font: 13px/1.45 var(--body);
+}
+.grid-dialog .grid-pairing .grid-consent input { width: 17px; height: 17px; margin-top: 2px; }
+.grid-dialog .grid-pairing-action {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--hc-on-accent);
+  font: 700 12px var(--body);
+  cursor: pointer;
+}
+.grid-dialog .grid-pairing-action:disabled { opacity: .48; cursor: not-allowed; }
+.grid-dialog .grid-pairing .grid-pairing-error,
+.hc-dashboard .grid-dialog .grid-pairing .grid-pairing-error {
+  margin: 11px 0 0;
+  color: var(--hc-warn);
+  font-size: 12px;
+}
+.grid-dialog .grid-pairing .grid-pairing-help,
+.hc-dashboard .grid-dialog .grid-pairing .grid-pairing-help {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font: 12px/1.45 var(--body);
+}
+.grid-dialog .grid-danger-zone {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.grid-dialog .grid-danger-zone small { color: var(--muted); font: 9px var(--mono); }
+.grid-dialog .grid-danger-zone p { margin: 6px 0 0; color: var(--muted); font: 12px/1.4 var(--body); }
+.grid-dialog .grid-danger-zone .grid-unlink-trigger,
+.hc-dashboard .grid-dialog .grid-danger-zone .grid-unlink-trigger {
+  margin: 8px 0 0;
+  padding: 3px 0;
+  color: var(--hc-warn);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.grid-dialog .grid-unlink-confirm { margin-top: 10px; }
+.grid-dialog .grid-unlink-confirm p { color: var(--fg); }
+.grid-dialog .grid-unlink-confirm button { margin: 10px 12px 0 0; }
+.grid-dialog .grid-unlink-action {
+  padding: 9px 12px;
+  border: 1px solid var(--hc-warn);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-warn);
+  font: 600 12px var(--body);
+  cursor: pointer;
+}
+.grid-dialog .grid-dialog-bottom,
+.hc-dashboard .grid-dialog .grid-dialog-bottom { margin-top: 18px; padding-top: 14px; }
+.grid-dialog .grid-dialog-bottom button,
+.hc-dashboard .grid-dialog .grid-dialog-bottom button {
+  color: var(--accent);
+  font: 600 12px var(--body);
+  letter-spacing: 0;
+}
+.grid-dialog :is(button,input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .grid-dialog,
+  .hc-dashboard .grid-dialog { padding: 18px; }
+  .grid-dialog .grid-dialog-heading { margin: 18px 0; }
+  .grid-dialog .grid-account { flex-wrap: wrap; }
+  .grid-dialog .grid-account .grid-text-button { margin-left: 47px; }
+  .grid-dialog .grid-pairing { padding: 14px; }
+}

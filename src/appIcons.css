@@ -1,0 +1,11 @@
+/* Ícone de origem (app/site) no lugar da inicial — ver appIcons.tsx. */
+.hc-dashboard .rg-appic.ai-icon { border-color: color-mix(in srgb, var(--hc-sheen) 8%, transparent); overflow: hidden; padding: 0; }
+.hc-dashboard .rg-appic.ai-icon.round { border-radius: 50%; }
+.hc-dashboard .rg-appic.ai-icon svg { width: 16px; height: 16px; display: block; }
+.hc-dashboard .rg-appic.ai-fav { background: var(--hc-bg-raised); }
+.hc-dashboard .rg-appic.ai-fav img { width: 14px; height: 14px; display: block; }
+/* Seletor de origem no formulário de registro. */
+.hc-dashboard .ai-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hc-dashboard .ai-picker .rg-appic { flex: none; }
+.hc-dashboard .ai-picker select.rg-in { flex: 1 1 160px; min-width: 0; }
+.hc-dashboard .ai-picker input.rg-in { flex: 1 1 100%; }

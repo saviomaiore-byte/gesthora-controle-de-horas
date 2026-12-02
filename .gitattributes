@@ -1,0 +1,2 @@
+# A CSP libera o script inline pelo hash; CRLF mudaria o hash.
+/index.html text eol=lf

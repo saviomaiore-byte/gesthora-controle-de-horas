@@ -1,0 +1,4 @@
+# Achados históricos já triados. Cada linha é um fingerprint do Gitleaks.
+# Ignorar aqui NÃO torna o segredo seguro: ver docs/PLANO-ACAO-SEGURANCA.md, Fase 4.
+# Chave de assinatura da extensão, removida do rastreamento em 18/11/2026; rotação pendente.
+5e25a9edce808e3dde4fd085e7c8de1703fb3ca4:connector/browser-extension.pem:private-key:1

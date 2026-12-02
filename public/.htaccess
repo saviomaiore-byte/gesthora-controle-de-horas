@@ -1,0 +1,34 @@
+# O site é uma SPA (React Router): qualquer caminho que não seja um arquivo
+# real (ex.: /relatorios, /projetos) precisa cair no index.html, senão o
+# Apache devolve 404 ao recarregar a página numa rota interna.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Abas abertas antes da atualização ainda usam o link antigo.
+  RewriteRule ^downloads/HourCounter-Windows-0\.1\.(6|7|8|9|10|11|12)\.exe$ /downloads/HourCounter-Windows-0.1.13.exe [R=302,L,NE]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </Files>
+
+  # Cabeçalhos de segurança (varredura OWASP ZAP baseline de 19/11/2026).
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+  # CSP completa aplicada (ativada em 23/11/2026, após o período em modo de
+  # relatório). Para liberar uma origem nova, acrescente-a na diretiva certa.
+  # O hash é do script de tema inline do index.html; ao mudar esse script,
+  # atualize o hash (o teste tests/csp-hash.test.mjs falha se divergir).
+  # Para voltar ao modo de relatório numa emergência, troque o nome do
+  # cabeçalho por Content-Security-Policy-Report-Only.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-izDYYfnNIfq3Qrt6iYh/qP6Y26Qczwm9abIF1SMM4Vc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://SEU-PROJETO.supabase.co; connect-src 'self' https://SEU-PROJETO.supabase.co wss://SEU-PROJETO.supabase.co https://api.pwnedpasswords.com http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>

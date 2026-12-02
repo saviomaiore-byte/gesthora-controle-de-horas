@@ -1,0 +1,60 @@
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY — mesmos valores de .env.production
+#   FTP_HOST, FTP_USERNAME, FTP_PASSWORD — conta de FTP do subdomínio app.exemplo.com.br
+name: 🚀 Publicar site em app.exemplo.com.br
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  web-deploy:
+    name: 🎉 Build e deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v6
+
+      - name: 🟢 Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🧪 Run tests
+        run: npm test
+
+      - name: 🔐 Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: 🏗️ Build (site web, sem a extensão)
+        run: npx tsc --noEmit && npx vite build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: 📂 Sync dist/ via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: dist/
+          server-dir: ./
+          log-level: verbose
+          exclude: |
+            **/.git*
+            **/.git*/**

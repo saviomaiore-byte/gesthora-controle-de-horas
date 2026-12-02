@@ -1,0 +1,12 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter,HashRouter} from 'react-router-dom';
+import {GridApp} from './GridApp';
+import {isExtension} from './extension';
+import './grid.css';
+import './grid-motion.css';
+import './dashboard.css';
+import './connection-dialog.css';
+import './orbital.css';
+const Router=isExtension?HashRouter:BrowserRouter;
+createRoot(document.getElementById('root')!).render(<React.StrictMode><Router><GridApp/></Router></React.StrictMode>);

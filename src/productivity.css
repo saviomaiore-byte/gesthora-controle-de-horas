@@ -1,0 +1,43 @@
+/* Termômetro de produtividade do Início (25/11/2026). */
+.hc-dashboard .pm { display: contents; --pm-ok: #4ade80; --pm-neutro: #9aa2b3; --pm-nao: #f87171; --pm-sem: rgba(255, 255, 255, .34); }
+.hc-dashboard .pm header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--hc-text-muted); }
+.hc-dashboard .pm header strong { font: 500 22px/1 var(--sans); color: var(--hc-text); font-variant-numeric: tabular-nums; }
+.hc-dashboard .pm header em { font-style: normal; color: var(--hc-warn-soft); }
+.hc-dashboard .pm-bar { display: flex; gap: 2px; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .05); }
+.hc-dashboard .pm-bar i { flex: 0 1 0; min-width: 3px; }
+.hc-dashboard .pm i.produtivo { background: var(--pm-ok); }
+.hc-dashboard .pm i.neutro { background: var(--pm-neutro); }
+.hc-dashboard .pm i.improdutivo { background: var(--pm-nao); }
+.hc-dashboard .pm i.classificar { background: var(--pm-sem); }
+.hc-dashboard .pm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--hc-text-muted); }
+.hc-dashboard .pm-legend li { display: flex; align-items: center; gap: 6px; }
+.hc-dashboard .pm-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.hc-dashboard .pm-legend b { color: var(--hc-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hc-dashboard .pm-undo { padding: 2px 0; border: 0; background: none; font: 13px var(--sans); color: var(--hc-accent); cursor: pointer; }
+.hc-dashboard .pm-undo:hover { text-decoration: underline; }
+.hc-dashboard .pm .o-alert { margin: 0; }
+.hc-dashboard .pm-note { margin: 6px 0 0; font-size: 13px; color: var(--hc-text-muted); }
+.hc-dashboard .pm-items { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; flex: 1; }
+.hc-dashboard .pm-item { padding: 12px 2px; border-bottom: 1px solid var(--o-border-soft); }
+.hc-dashboard .pm-item-t { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.hc-dashboard .pm-item-t b { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.hc-dashboard .pm-item-t span { flex: none; color: var(--hc-text-muted); font-variant-numeric: tabular-nums; }
+.hc-dashboard .pm-item small { display: block; margin: 2px 0 8px; font-size: 12px; color: var(--hc-text-muted); }
+.hc-dashboard .pm-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hc-dashboard .pm-opt { min-height: 32px; padding: 0 12px; border: 1px solid var(--o-border); border-radius: 999px; background: none; font: 13px var(--sans); color: var(--hc-text-soft); cursor: pointer; }
+.hc-dashboard .pm-opt:hover:not(:disabled) { background: var(--o-fill-hover); }
+.hc-dashboard .pm-opt.on { color: #07080b; font-weight: 500; border-color: transparent; }
+.hc-dashboard .pm-opt.on.produtivo { background: var(--pm-ok); }
+.hc-dashboard .pm-opt.on.neutro { background: var(--pm-neutro); }
+.hc-dashboard .pm-opt.on.improdutivo { background: var(--pm-nao); }
+.hc-dashboard .pm-undo { align-self: center; margin-left: 4px; font-size: 12px; }
+.hc-dashboard .pm button:focus-visible { outline: 2px solid var(--hc-accent); outline-offset: 2px; }
+.hc-dashboard .pm-telas { list-style: none; margin: 0 0 10px; padding: 0 0 0 12px; border-left: 2px solid var(--o-border); font-size: 13px; color: var(--hc-text-soft); }
+.hc-dashboard .pm-telas li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.hc-dashboard .pm-chip { padding: 2px 0; margin: -2px 0; border: 0; background: none; font: inherit; font-size: 12px; cursor: pointer; }
+.hc-dashboard .pm-chip:hover, .hc-dashboard .pm-chip:hover b { color: var(--hc-accent); }
+.hc-dashboard .pm-chip.warn b { color: var(--hc-warn-soft); }
+.hc-dashboard .pm-resumo { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--o-border); border-radius: 14px; background: var(--o-fill); }
+.hc-dashboard .pm small.pm-oper { display: block; margin: 0 0 8px; font-size: 12px; color: var(--hc-text-soft); }
+.hc-dashboard .pm .pm-telas small.pm-oper { margin: 0; color: var(--hc-text-muted); }
+.hc-dashboard .pm .pm-resumo small.pm-oper { margin: 0; }

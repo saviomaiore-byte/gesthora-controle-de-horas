@@ -1,0 +1,10 @@
+/dist
+/downloads
+/docs
+/connector
+/supabase
+__pycache__
+*.pyc
+.codex
+.openai
+.superpowers

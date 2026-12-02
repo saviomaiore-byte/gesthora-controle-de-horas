@@ -1,0 +1,46 @@
+/* GestHora Grid: approved motion reference, docs/design/REFERENCE.md. */
+:root{--bg:var(--hc-bg-panel);--panel:var(--hc-bg-card);--line:var(--hc-line-soft);--grid-chrome-height:104px;--grid-viewport-width:100vw;--scan-duration:7s;--rule-duration:8s}
+html{scroll-padding-top:calc(var(--grid-chrome-height) + 22px)}
+.grid-app{overflow-x:clip}
+.grid-chrome{position:sticky;top:0;z-index:25;background:color-mix(in srgb, var(--hc-bg-panel) 93.33%, transparent);backdrop-filter:blur(12px)}
+.grid-chrome .grid-header{position:relative;top:auto;z-index:auto;background:transparent;backdrop-filter:none}
+.grid-ticker{height:30px;position:relative;display:flex;gap:0;justify-content:initial;background:color-mix(in srgb, var(--hc-bg-card) 85.1%, transparent);border-bottom:1px solid color-mix(in srgb, var(--hc-accent) 13.33%, transparent);line-height:30px;padding:0}
+.grid-ticker-viewport{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,var(--hc-bg-void) 2%,var(--hc-bg-void) 98%,transparent)}
+.grid-ticker-track{display:flex;width:max-content;animation:grid-marquee var(--ticker-duration,48s) linear infinite;will-change:transform}
+.grid-ticker-group{display:flex;flex-shrink:0;align-items:center;justify-content:space-around;min-width:var(--grid-viewport-width);gap:64px;padding-inline:32px}
+.grid-ticker-item{flex-shrink:0;white-space:nowrap;font:9px/30px var(--mono);letter-spacing:1.1px;color:var(--hc-text-muted)}
+.grid-ticker-item b{font-weight:400;color:var(--accent);margin-left:12px}
+.grid-ticker-item i{display:inline-block;width:2px;height:2px;background:color-mix(in srgb, var(--hc-accent) 47.84%, transparent);margin-right:14px;vertical-align:middle}
+.grid-motion-toggle{padding:0;width:30px;flex:0 0 30px;min-height:0;line-height:28px;border:0;border-left:1px solid color-mix(in srgb, var(--hc-accent) 13.33%, transparent);background:var(--hc-bg-card);color:var(--hc-text-muted);font:12px var(--mono);z-index:1}
+.grid-motion-toggle:hover{color:var(--accent)}.grid-motion-toggle:focus-visible{outline-offset:-3px}
+@keyframes grid-marquee{to{transform:translateX(-50%)}}
+/* Letter-by-letter reveal, then a readable hold before the next cycle. */
+.grid-terminal .grid-typing-line{display:flex;align-items:center;gap:12px;min-height:16px}
+.grid-terminal code>.grid-prompt{margin:0}
+.grid-terminal code>.grid-typewriter{display:block;flex-shrink:0;box-sizing:content-box;color:var(--accent);margin:0;width:calc(var(--typing-characters)*1ch);overflow:hidden;white-space:nowrap;border-right:3px solid var(--accent);animation:grid-typewriter 8s steps(var(--typing-characters),end) infinite,grid-typing-cursor .85s step-end infinite}
+@keyframes grid-typewriter{0%,10%{width:0}58%,99.99%{width:calc(var(--typing-characters)*1ch)}100%{width:0}}
+@keyframes grid-typing-cursor{50%{border-right-color:transparent}}
+.grid-app[data-motion="paused"] .grid-typewriter{animation-play-state:paused}
+/* Ambient layers stay behind content; the scanner crosses the backdrop. */
+.grid-atmosphere{position:fixed;inset:-10%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 20% 35%,color-mix(in srgb, var(--hc-accent) 4.71%, transparent),transparent 48%),radial-gradient(ellipse at 78% 70%,color-mix(in srgb, var(--hc-line-accent) 13.33%, transparent),transparent 42%);animation:grid-atmosphere-drift 26s ease-in-out infinite alternate;will-change:transform}
+.grid-texture{background-image:repeating-linear-gradient(0deg,var(--hc-texture-ink) 0,var(--hc-texture-ink) 1px,transparent 1px,transparent var(--hc-texture-step)),linear-gradient(90deg,color-mix(in srgb, var(--hc-accent) 2.35%, transparent) 1px,transparent 1px),linear-gradient(0deg,color-mix(in srgb, var(--hc-accent) 1.57%, transparent) 1px,transparent 1px);background-size:auto,96px 96px,96px 96px}
+.grid-scanner{position:fixed;top:var(--grid-chrome-height);left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:-1}
+.grid-scanner-beam{position:absolute;top:-120px;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--hc-scan-tint) 6%, transparent) 40%,color-mix(in srgb, var(--hc-scan-tint) 34%, transparent) 96%,var(--hc-scan-tint));border-bottom:1px solid var(--hc-scan-edge);box-shadow:0 8px 28px color-mix(in srgb, var(--hc-accent) 6.27%, transparent);animation:grid-scan var(--scan-duration) linear infinite;will-change:transform}
+@keyframes grid-scan{from{transform:translateY(0)}to{transform:translateY(calc(100dvh - var(--grid-chrome-height) + 240px))}}
+@keyframes grid-atmosphere-drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0)}}
+.grid-corner{background:color-mix(in srgb, var(--hc-bg-card) 70.2%, transparent)}.grid-code{background:color-mix(in srgb, var(--hc-bg-card) 85.1%, transparent)}.grid-terminal{background:color-mix(in srgb, var(--hc-bg-card) 76.86%, transparent)}.grid-dialog{background:var(--hc-bg-card)}.grid-button{background:color-mix(in srgb, var(--hc-bg-panel) 50.2%, transparent)}.grid-code pre{color:var(--hc-text-muted)}
+/* Page dividers span the viewport. Card borders keep their component bounds. */
+.grid-section-label,.grid-statement,.grid-footer-brand{position:relative;border:0}
+.grid-section-label:before,.grid-section-label:after,.grid-statement:before,.grid-statement:after,.grid-footer-brand:before,.grid-footer-brand:after{content:'';position:absolute;bottom:0;left:50%;width:var(--grid-viewport-width);height:1px;transform:translateX(-50%);pointer-events:none}
+.grid-section-label:before,.grid-statement:before,.grid-footer-brand:before{background:color-mix(in srgb, var(--hc-accent) 12.55%, transparent)}
+.grid-section-label:after,.grid-statement:after,.grid-footer-brand:after{background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--hc-accent) 13.33%, transparent) 30%,color-mix(in srgb, var(--hc-accent-pale) 65.1%, transparent) 80%,transparent) no-repeat;background-size:24% 100%;animation:grid-rule-flow var(--rule-duration) linear infinite}
+.grid-statement:before,.grid-statement:after{top:0;bottom:auto}
+.grid-section:nth-child(2n) .grid-section-label:after{animation-delay:-4s;animation-duration:11s}
+.grid-section:nth-child(3n) .grid-section-label:after{animation-delay:-2s;animation-direction:reverse}
+.grid-footer-brand:after{animation-delay:-5s}
+.grid-header:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--hc-accent) 53.33%, transparent),transparent) no-repeat;background-size:18% 100%;animation:grid-rule-flow 13s linear infinite}
+@keyframes grid-rule-flow{from{background-position:-33% 0}to{background-position:133% 0}}
+.grid-app[data-motion="paused"] .grid-ticker-track,.grid-app[data-motion="paused"] .grid-scanner-beam,.grid-app[data-motion="paused"] .grid-atmosphere,.grid-app[data-motion="paused"] .grid-caret,.grid-app[data-motion="paused"] .grid-scroll span,.grid-app[data-motion="paused"] .grid-section-label:after,.grid-app[data-motion="paused"] .grid-statement:after,.grid-app[data-motion="paused"] .grid-footer-brand:after,.grid-app[data-motion="paused"] .grid-header:after{animation-play-state:paused}
+@media(max-width:760px){:root{--grid-chrome-height:137px}.grid-ticker{padding:0}.grid-ticker-group{gap:40px;padding-inline:20px}.grid-section{scroll-margin-top:calc(var(--grid-chrome-height) + 20px)}}
+@media(prefers-reduced-motion:reduce){.grid-scanner{display:none}.grid-ticker-track{animation:none;transform:none}.grid-ticker-group[aria-hidden="true"]{display:none}.grid-ticker-viewport{overflow-x:auto;mask-image:none;scrollbar-width:thin}.grid-ticker-group{min-width:0;gap:26px}.grid-motion-toggle{display:none}.grid-atmosphere{animation:none}.grid-section-label:after,.grid-statement:after,.grid-footer-brand:after,.grid-header:after{display:none}}
+@media(prefers-reduced-motion:reduce){.grid-terminal code>.grid-typewriter{animation:none;width:calc(var(--typing-characters)*1ch);border-right-color:var(--accent)}}

@@ -1,0 +1,12 @@
+# Configuração do Gitleaks (CI: .github/workflows/security.yml).
+# Usa as regras padrão e libera apenas a chave publishable do Supabase,
+# que é pública por definição e aparece no cliente e nos bundles gerados.
+# Não acrescentar aqui padrões de sb_secret_*, service_role ou chaves privadas.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave publishable do Supabase (pública por definição)"
+regexTarget = "secret"
+regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''']

@@ -1,0 +1,21 @@
+/* Exact cutouts from the image supplied on 15/10/2026. */
+.hc-dashboard .d-robot.hc-robot-sprite {
+  width: 148px; height: 153px; flex-shrink: 0;
+  animation: none; filter: none;
+}
+.hc-robot-sprite-motion { position: relative; width: 100%; height: 100%; animation: hc-robot-hover 4.8s ease-in-out infinite; transform-origin: 50% 55%; }
+.hc-robot-image { display: none; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+.hc-robot-blue { display: block; }
+html[data-hc-theme="black"] .hc-robot-blue,
+html[data-hc-theme="white"] .hc-robot-blue { display: none; }
+html[data-hc-theme="black"] .hc-robot-white,
+html[data-hc-theme="white"] .hc-robot-black { display: block; }
+.hc-dashboard .hc-robot-sprite.off { opacity: .55; filter: grayscale(.6); }
+.hc-robot-sprite.off .hc-robot-sprite-motion,
+.hc-robot-sprite.paused .hc-robot-sprite-motion { animation: none; }
+@keyframes hc-robot-hover {
+  0%, 100% { transform: translateY(2px) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@media (max-width:700px) { .hc-dashboard .d-robot.hc-robot-sprite { width:105px; height:109px; } }
+@media (prefers-reduced-motion:reduce) { .hc-robot-sprite-motion { animation:none; } }

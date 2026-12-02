@@ -1,2 +1,3 @@
-# A CSP libera o script inline pelo hash; CRLF mudaria o hash.
-/index.html text eol=lf
+# Não contar migrações SQL e dumps na barra de linguagens do GitHub
+supabase/** linguist-vendored
+*.sql linguist-vendored
